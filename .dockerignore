@@ -1,0 +1,7 @@
+**/bin
+**/obj
+**/*.db
+.vs
+ЛР*_код
+Greenhouse.Desktop
+Greenhouse.Lab1Demo

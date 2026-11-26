@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розумна теплиця – веб-клієнт</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Розумна теплиця</h1>
+  <span id="health" class="badge">перевірка API…</span>
+</header>
+<main>
+  <section>
+    <h2>Пристрої</h2>
+    <div class="toolbar">
+      <input id="search" placeholder="Пошук за назвою">
+      <button id="btnSearch">Знайти</button>
+      <button id="btnReload" class="secondary">Оновити</button>
+    </div>
+    <table>
+      <thead><tr><th>Назва</th><th>Тип</th><th>Розташування</th><th>Стан</th><th>t, °C</th><th>Вологість, %</th><th>Дії</th></tr></thead>
+      <tbody id="devices"></tbody>
+    </table>
+    <p id="message"></p>
+  </section>
+  <section class="card">
+    <h2>Новий пристрій</h2>
+    <form id="addForm">
+      <label>Назва <input name="name" required maxlength="100"></label>
+      <label>Тип
+        <select name="type"><option value="Sensor">Датчик</option><option value="Actuator">Виконавчий пристрій</option></select>
+      </label>
+      <label>Розташування <input name="location" maxlength="100"></label>
+      <button type="submit">Додати</button>
+    </form>
+  </section>
+</main>
+<footer>API: <span id="apiUrl"></span></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
