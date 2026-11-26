@@ -12,8 +12,12 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "greenhouse");
+
             migrationBuilder.CreateTable(
                 name: "Devices",
+                schema: "greenhouse",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -36,6 +40,7 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
 
             migrationBuilder.CreateTable(
                 name: "SensorReadings",
+                schema: "greenhouse",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -53,6 +58,7 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
                     table.ForeignKey(
                         name: "FK_SensorReadings_Devices_DeviceId",
                         column: x => x.DeviceId,
+                        principalSchema: "greenhouse",
                         principalTable: "Devices",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -60,11 +66,13 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_Devices_Name",
+                schema: "greenhouse",
                 table: "Devices",
                 column: "Name");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SensorReadings_DeviceId_RecordedAt",
+                schema: "greenhouse",
                 table: "SensorReadings",
                 columns: new[] { "DeviceId", "RecordedAt" });
         }
@@ -73,10 +81,12 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "SensorReadings");
+                name: "SensorReadings",
+                schema: "greenhouse");
 
             migrationBuilder.DropTable(
-                name: "Devices");
+                name: "Devices",
+                schema: "greenhouse");
         }
     }
 }

@@ -17,6 +17,7 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("greenhouse")
                 .HasAnnotation("ProductVersion", "9.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -72,7 +73,7 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
 
                     b.HasIndex("Name");
 
-                    b.ToTable("Devices", null, t =>
+                    b.ToTable("Devices", "greenhouse", t =>
                         {
                             t.HasCheckConstraint("CK_Devices_Humidity", "\"Humidity\" IS NULL OR (\"Humidity\" BETWEEN 0 AND 100)");
 
@@ -108,7 +109,7 @@ namespace Greenhouse.Infrastructure.Postgres.Migrations
 
                     b.HasIndex("DeviceId", "RecordedAt");
 
-                    b.ToTable("SensorReadings", null, t =>
+                    b.ToTable("SensorReadings", "greenhouse", t =>
                         {
                             t.HasCheckConstraint("CK_Readings_Humidity", "\"Humidity\" BETWEEN 0 AND 100");
 
