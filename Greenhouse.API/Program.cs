@@ -49,6 +49,11 @@ if (usePostgres)
 {
     // Render видає адресу у вигляді postgres://user:password@host:port/db – перетворюємо у формат Npgsql
     connectionString = PostgresUrl.ToNpgsql(connectionString);
+    // Окрема база на тому ж сервері PostgreSQL (Database:Name); якщо її ще немає,
+    // Database.Migrate() створить її сама і застосує міграції
+    var dbName = builder.Configuration["Database:Name"];
+    if (!string.IsNullOrWhiteSpace(dbName))
+        connectionString = new Npgsql.NpgsqlConnectionStringBuilder(connectionString) { Database = dbName }.ConnectionString;
     // DateTime без явного UTC (як у початкових даних) зберігаємо як timestamp without time zone
     AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
     builder.Services.AddDbContext<GreenhouseDbContext>(o =>

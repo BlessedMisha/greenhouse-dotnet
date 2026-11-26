@@ -15,7 +15,8 @@
 ## Розгортання на Render
 
 * Web Service, Runtime **Docker**, Dockerfile: `Greenhouse.API/Dockerfile`, контекст – корінь репозиторію.
-* Змінні середовища: `Database__Provider=Postgres`, `ConnectionStrings__GreenhouseDatabase=<Internal Database URL>`,
+* Змінні середовища: `Database__Provider=Postgres`, `Database__Name=greenhouse`, `ConnectionStrings__GreenhouseDatabase=<Internal Database URL>`,
   `ASPNETCORE_ENVIRONMENT=Production`, `ASPNETCORE_URLS=http://0.0.0.0:10000`, `Cors__Origins__0=<адреса веб-клієнта>`.
 * Health Check Path: `/health`. Міграції застосовуються автоматично під час запуску.
 * Static Site: Publish Directory `Greenhouse.Web`.
+
