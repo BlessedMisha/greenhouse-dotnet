@@ -126,6 +126,17 @@ using (var scope = app.Services.CreateScope())
     db.Database.Migrate();
     app.Logger.LogInformation("Міграції EF Core застосовано. Поточна міграція: {Last}",
         db.Database.GetAppliedMigrations().LastOrDefault());
+
+    // ЛР7: виводимо в журнал структуру таблиць схеми greenhouse, щоб підтвердити актуальність схеми БД у хмарі
+    if (usePostgres)
+    {
+        var columns = db.Database.SqlQueryRaw<string>(
+            "SELECT table_name || '.' || column_name || ' : ' || data_type AS \"Value\" " +
+            "FROM information_schema.columns WHERE table_schema = 'greenhouse' " +
+            "ORDER BY table_name, ordinal_position").ToList();
+        app.Logger.LogInformation("Структура схеми greenhouse ({Count} колонок):\n{Columns}",
+            columns.Count, string.Join("\n", columns));
+    }
     if (!db.Devices.Any())
     {
         var soil = new GreenhouseDevice("Датчик вологості ґрунту, грядка 1", DeviceType.Sensor, "Грядка №1");
